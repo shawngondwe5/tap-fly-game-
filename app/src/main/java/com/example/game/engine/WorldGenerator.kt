@@ -50,16 +50,13 @@ class WorldGenerator(private val random: Random = Random.Default) {
         val gapCenterY = desiredCenter.coerceIn(minCenter, maxCenter)
         lastGapCenterY = gapCenterY
 
-        // Ease in the game flow: opening stretch features open Floating Islands & single spires before double canyon gates
-        val roll = if (distanceMeters < 140) {
-            0.55f + random.nextFloat() * 0.45f
-        } else {
-            random.nextFloat()
-        }
+        // This is an obstacle-avoidance flyer: paired gates are the main challenge from the start.
+        // Collectibles are occasional side rewards, never the route's main objective.
+        val roll = random.nextFloat()
 
         when {
             // Pattern 1: Canyon gate — unlocked after gentle opening so players have plenty of time to settle in
-            roll < 0.34f -> {
+            roll < 0.68f -> {
                 val topKind = when (world) {
                     WorldTheme.FLOATING_PARADISE -> if (random.nextBoolean()) ObstacleKind.FLOATING_ISLAND else ObstacleKind.HANGING_ROCK
                     WorldTheme.ANCIENT_HIGHLANDS -> ObstacleKind.HANGING_ROCK
@@ -105,17 +102,20 @@ class WorldGenerator(private val random: Random = Random.Default) {
                     )
                 )
 
-                // Arc of stars right through the canyon gap
-                val starCount = 3 + if (random.nextFloat() < 0.4f) 1 else 0
-                for (i in 0 until starCount) {
-                    val sx = spawnX + colWidth * 0.5f + (i - (starCount - 1) * 0.5f) * (68f * sxScale)
-                    val sy = gapCenterY + sin((i.toFloat() / starCount) * PI.toFloat()) * -20f
-                    stars.add(StarCollectible(nextStarId++, sx, sy, sy, radius = 22f * (0.72f + sxScale * 0.28f), phase = i * 0.6f))
+                // Rare optional rewards sit away from the center line; flying the gap is the priority.
+                if (random.nextFloat() < 0.32f) {
+                    val starCount = if (random.nextBoolean()) 1 else 2
+                    for (i in 0 until starCount) {
+                        val side = if (i == 0) -1f else 1f
+                        val sx = spawnX + colWidth * 0.5f + (i - (starCount - 1) * 0.5f) * (90f * sxScale)
+                        val sy = gapCenterY + side * gapHeight * 0.27f
+                        stars.add(StarCollectible(nextStarId++, sx, sy, sy, radius = 18f * sxScale, phase = i * 0.6f))
+                    }
                 }
             }
 
             // Pattern 2: Dramatic centerpiece Floating Island with lush waterfall & optional ruins
-            roll < 0.78f -> {
+            roll < 0.88f -> {
                 val islandW = (240f + random.nextFloat() * 140f) * sxScale
                 val islandH = (210f + random.nextFloat() * 120f) * (0.78f + sxScale * 0.22f)
                 // Place island either slightly high or slightly low, creating generous fly-over or fly-under lane
@@ -140,20 +140,17 @@ class WorldGenerator(private val random: Random = Random.Default) {
                     )
                 )
 
-                // Inviting star arc tracing the safest lane around the floating island
+                // Keep the next flight corridor predictable. A rare single star is only a bonus.
                 val laneY = if (flyBelow) {
                     (islandY + islandH + 145f).coerceAtMost(VIRTUAL_HEIGHT - 135f)
                 } else {
                     (islandY - 140f).coerceAtLeast(135f)
                 }
                 lastGapCenterY = laneY
-
-                val arcSign = if (flyBelow) 1f else -1f
-                for (i in 0 until 5) {
-                    val t = i / 4f
-                    val sx = spawnX + islandW * 0.5f + (t - 0.5f) * (290f * sxScale)
-                    val sy = laneY + sin(t * PI.toFloat()) * 46f * arcSign
-                    stars.add(StarCollectible(nextStarId++, sx, sy, sy, radius = 22f * (0.72f + sxScale * 0.28f), phase = i * 0.55f))
+                if (random.nextFloat() < 0.22f) {
+                    val sx = spawnX + islandW * 0.5f
+                    val sy = laneY + if (flyBelow) 35f else -35f
+                    stars.add(StarCollectible(nextStarId++, sx, sy, sy, radius = 18f * sxScale))
                 }
             }
 
@@ -199,11 +196,10 @@ class WorldGenerator(private val random: Random = Random.Default) {
                     }
                 }
 
-                val starY = (bottomTop - 135f).coerceAtLeast(145f)
-                for (i in 0 until 3) {
-                    val sx = spawnX + colW * 0.5f + (i - 1) * (72f * sxScale)
-                    val sy = starY - (if (i == 1) 28f else 0f)
-                    stars.add(StarCollectible(nextStarId++, sx, sy, sy, radius = 22f * (0.72f + sxScale * 0.28f), phase = i * 0.7f))
+                if (random.nextFloat() < 0.18f) {
+                    val starY = (bottomTop - 165f).coerceAtLeast(145f)
+                    val sx = spawnX + colW * 0.5f
+                    stars.add(StarCollectible(nextStarId++, sx, starY, starY, radius = 18f * sxScale))
                 }
             }
         }

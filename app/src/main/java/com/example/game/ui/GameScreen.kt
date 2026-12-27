@@ -1,6 +1,7 @@
 package com.example.game.ui
 
 import android.graphics.BitmapFactory
+import android.view.HapticFeedbackConstants
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.focusable
@@ -29,6 +30,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -50,6 +52,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun GameScreen() {
     val context = LocalContext.current
+    val view = LocalView.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val canvasCd = stringResource(R.string.cd_game_canvas)
 
@@ -123,6 +126,24 @@ fun GameScreen() {
                 lastNanos = frameNanos
                 frameTrigger = frameNanos
             }
+        }
+    }
+
+    // Native Android haptics make collectibles and close calls feel responsive.
+    // This uses platform feedback only; no vibration permission or third-party SDK is needed.
+    LaunchedEffect(hud.starsThisRun) {
+        if (hud.starsThisRun > 0) {
+            view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+        }
+    }
+    LaunchedEffect(hud.nearMissFlash) {
+        if (hud.nearMissFlash) {
+            view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+        }
+    }
+    LaunchedEffect(hud.phase) {
+        if (hud.phase == GamePhase.GAME_OVER) {
+            view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         }
     }
 

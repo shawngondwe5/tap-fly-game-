@@ -96,7 +96,7 @@ fun DrawScope.drawFlightWorld(game: FlightGameEngine) {
         drawCircle(Color(particle.tint).copy(alpha = alpha), particle.size * alpha, Offset(particle.x + shakeX, particle.y + shakeY))
     }
 
-    if (!game.crashed || game.particles.isEmpty()) {
+    if (!game.crashed) {
         drawAirplane(game.playerX + shakeX, game.playerY + shakeY, game.angle, w, game.elapsed, game.holding)
     }
 

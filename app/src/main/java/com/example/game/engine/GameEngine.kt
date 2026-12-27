@@ -180,8 +180,8 @@ class GameEngine(
 
         // The opening teaches flight through scenery; collectibles are optional, not the objective.
 
-        // First scenic Floating Island starts well past the right edge (~3.4 seconds before reaching plane)
-        val firstSpawnX = virtualWidth + (visibleAhead() * 0.85f).coerceIn(220f, 520f)
+        // Put the first obstacle gate within a short, fair reaction window.
+        val firstSpawnX = virtualWidth + (visibleAhead() * 0.45f).coerceIn(150f, 280f)
         val firstBatch = generator.spawnNext(firstSpawnX, 0, currentWorld, entityScale)
         obstacles.addAll(firstBatch.obstacles)
         stars.addAll(firstBatch.stars)

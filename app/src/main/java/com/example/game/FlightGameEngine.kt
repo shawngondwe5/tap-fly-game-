@@ -63,7 +63,6 @@ class FlightGameEngine {
     private val random = Random(System.nanoTime())
     private var previousGap = 0f
     private var spawnClock = 0f
-    private var nextSpawnX = 0f
     private var crashAge = 0f
 
     fun resize(w: Float, h: Float) {
@@ -79,7 +78,6 @@ class FlightGameEngine {
         if (width <= 0f || height <= 0f) return
         resetState()
         hazards += makeHazard(width * 1.48f, first = true)
-        nextSpawnX = width * 1.48f + width * 0.82f
     }
 
     private fun resetState() {
@@ -97,7 +95,6 @@ class FlightGameEngine {
         speed = width * 0.52f
         previousGap = height * 0.49f
         spawnClock = 0f
-        nextSpawnX = width * 1.4f
         crashAge = 0f
         hazards.clear()
         particles.clear()
@@ -158,12 +155,11 @@ class FlightGameEngine {
         }
         hazards.removeAll { it.x + it.width < -width * 0.3f }
 
-        // Spawn by world position, so frame rate never changes obstacle spacing.
-        if (hazards.lastOrNull()?.x ?: -10000f < nextSpawnX - width * 0.18f) {
-            val gap = width * (0.82f - progress * 0.13f)
-            val x = maxOf(width + 20f, nextSpawnX)
-            hazards += makeHazard(x)
-            nextSpawnX = x + gap
+        // Spawn the next gate only after the current one has moved well into the screen.
+        // This keeps a readable reaction window and prevents back-to-back spawn bursts.
+        val lastHazard = hazards.lastOrNull()
+        if (lastHazard == null || lastHazard.x <= width * 0.62f) {
+            hazards += makeHazard(width * 1.48f)
         }
 
         val planeHalfH = height * 0.018f

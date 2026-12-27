@@ -8,19 +8,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.R
 
+// The bundled Google Fonts families are licensed under the SIL Open Font License 1.1.
+// Declare each supplied font file once; Compose can synthesize requested weights.
 val FredokaFontFamily = FontFamily(
-    Font(R.font.fredoka, FontWeight.Normal),
-    Font(R.font.fredoka, FontWeight.Medium),
-    Font(R.font.fredoka, FontWeight.SemiBold),
-    Font(R.font.fredoka, FontWeight.Bold),
+    Font(R.font.fredoka, FontWeight.Normal)
 )
 
 val NunitoFontFamily = FontFamily(
-    Font(R.font.nunito, FontWeight.Normal),
-    Font(R.font.nunito, FontWeight.Medium),
-    Font(R.font.nunito, FontWeight.SemiBold),
-    Font(R.font.nunito, FontWeight.Bold),
-    Font(R.font.nunito, FontWeight.ExtraBold),
+    Font(R.font.nunito, FontWeight.Normal)
 )
 
 val AppTypography = Typography(

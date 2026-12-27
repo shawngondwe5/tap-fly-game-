@@ -26,7 +26,7 @@ Upstream licence texts:
 
 ## Icons
 
-The UI uses AndroidX Compose Material Icons vector assets through the Material Icons dependencies. The icon library is distributed under the Apache License 2.0. No downloaded icon packs or unlicensed icon images should be introduced.
+The UI uses AndroidX Compose Material Icons vector assets through the Material Icons dependencies. The icon library is distributed under the Apache License 2.0; see `licenses/Apache-2.0.txt`. No downloaded icon packs or unlicensed icon images should be introduced.
 
 ## Required process for every new image
 

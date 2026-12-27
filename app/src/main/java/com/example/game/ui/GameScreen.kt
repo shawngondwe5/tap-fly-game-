@@ -133,10 +133,22 @@ private class FlightSimulation {
     }
 
     fun update(rawDt: Float) {
-        if (crashed || width <= 0f || height <= 0f) return
+        if (width <= 0f || height <= 0f) return
         val dt = rawDt.coerceIn(0f, 0.05f)
         if (dt <= 0f) return
         time += dt
+        if (crashed) {
+            val fading = sparks.iterator()
+            while (fading.hasNext()) {
+                val spark = fading.next()
+                spark.life -= dt
+                spark.x += spark.vx * dt
+                spark.y += spark.vy * dt
+                if (spark.life <= 0f) fading.remove()
+            }
+            shake = (shake - dt * 28f).coerceAtLeast(0f)
+            return
+        }
         val progress = (distance / 2200f).coerceIn(0f, 1f)
         speed = width * (0.58f + progress * 0.20f)
         velocityY += (if (holding) -height * 5.2f else height * 2.05f) * dt
@@ -248,10 +260,10 @@ fun GameScreen() {
     }
 
     LaunchedEffect(phase) {
-        if (phase == FlightPhase.PLAYING) {
+        if (phase == FlightPhase.PLAYING || phase == FlightPhase.CRASHED) {
             var last = 0L
             var hudClock = 0f
-            while (phase == FlightPhase.PLAYING) {
+            while (phase == FlightPhase.PLAYING || (phase == FlightPhase.CRASHED && game.sparks.isNotEmpty())) {
                 withFrameNanos { now ->
                     if (last != 0L) {
                         val dt = ((now - last) / 1_000_000_000f).coerceIn(0f, 0.05f)

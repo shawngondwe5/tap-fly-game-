@@ -33,7 +33,7 @@ The art direction is original painterly fantasy adventure: vivid turquoise skies
 
 ## Fonts and icons
 
-The interface uses Fredoka for display headings, Nunito for supporting text, and AndroidX Compose Material vector icons. Font notices are in `licenses/OFL.txt`.
+The interface uses Fredoka for display headings, Nunito for supporting text, and AndroidX Compose Material vector icons. Font notices are in `licenses/OFL.txt`; the Material Icons dependency notice is in `licenses/Apache-2.0.txt`.
 
 ## Asset rights
 

@@ -62,8 +62,6 @@ class FlightGameEngine {
     val particles = mutableListOf<FlightParticle>()
     private val random = Random(System.nanoTime())
     private var previousGap = 0f
-    private var spawnClock = 0f
-    private var crashAge = 0f
 
     fun resize(w: Float, h: Float) {
         if (w <= 0f || h <= 0f) return
@@ -94,8 +92,6 @@ class FlightGameEngine {
         shake = 0f
         speed = width * 0.52f
         previousGap = height * 0.49f
-        spawnClock = 0f
-        crashAge = 0f
         hazards.clear()
         particles.clear()
     }
@@ -111,7 +107,6 @@ class FlightGameEngine {
         elapsed += dt
 
         if (crashed) {
-            crashAge += dt
             updateParticles(dt)
             shake = (shake - dt * 30f).coerceAtLeast(0f)
             return
@@ -129,7 +124,6 @@ class FlightGameEngine {
         distance += dt * (13f + progress * 9f)
         world = (distance / 520f).toInt() % 4
 
-        val hazardWidth = (width * 0.19f).coerceIn(68f, 116f)
         for (hazard in hazards) {
             hazard.x -= speed * dt
             val center = currentGapCenter(hazard)

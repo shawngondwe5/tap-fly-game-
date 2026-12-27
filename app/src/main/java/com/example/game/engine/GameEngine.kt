@@ -457,7 +457,7 @@ class GameEngine(
 
             if (!star.collected) {
                 val distSq = (star.x - planeX) * (star.x - planeX) + (star.y - planeY) * (star.y - planeY)
-                val collectR = star.radius + 46f * entityScale // generous rewarding magnet radius
+                val collectR = star.radius + 24f * entityScale // collectibles stay secondary to flying the obstacle course
                 if (distSq <= collectR * collectR) {
                     star.collected = true
                     starsThisRun++
@@ -929,6 +929,6 @@ class GameEngine(
 
     companion object {
         const val METERS_PER_BASE_SECOND = 14f
-        const val STAR_SCORE_BONUS = 15
+        const val STAR_SCORE_BONUS = 5
     }
 }

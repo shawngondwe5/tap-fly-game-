@@ -129,6 +129,12 @@ fun GameScreen() {
         }
     }
 
+    // Keep the display awake only during an active flight, not on menus or pause screens.
+    DisposableEffect(view, hud.phase) {
+        view.keepScreenOn = hud.phase == GamePhase.PLAYING
+        onDispose { view.keepScreenOn = false }
+    }
+
     // Native Android haptics make collectibles and close calls feel responsive.
     // This uses platform feedback only; no vibration permission or third-party SDK is needed.
     LaunchedEffect(hud.starsThisRun) {

@@ -127,7 +127,7 @@ class FlightGameEngine {
         val targetAngle = (velocityY / (height * 0.78f) * 38f).coerceIn(-34f, 52f)
         angle += (targetAngle - angle) * (1f - kotlin.math.exp(-dt * 8.5f))
         distance += dt * (13f + progress * 9f)
-        world = ((distance / 520f).toInt()).coerceIn(0, 3)
+        world = (distance / 520f).toInt() % 4
 
         val hazardWidth = (width * 0.19f).coerceIn(68f, 116f)
         for (hazard in hazards) {
@@ -143,7 +143,8 @@ class FlightGameEngine {
                 planeLeft < hazard.x + hazard.width * 0.92f) {
                 val gapTop = center - hazard.gapHeight * 0.5f
                 val gapBottom = center + hazard.gapHeight * 0.5f
-                if (planeTop < gapTop + height * 0.012f || planeBottom > gapBottom - height * 0.012f) {
+                val edgeHazard = if (hazard.style == HazardStyle.THORN) hazard.width * 0.18f else height * 0.012f
+                if (planeTop < gapTop + edgeHazard || planeBottom > gapBottom - edgeHazard) {
                     crash()
                     return
                 }

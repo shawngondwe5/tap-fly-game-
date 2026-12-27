@@ -119,7 +119,6 @@ class GameEngine(
     private var lastReportedDistance = -1
     private var lastReportedScore = -1
     private var hudDirty = false
-    private var smoothedDt = 1f / 60f
 
     init {
         soundEngine.updateSettings(settings)
@@ -261,9 +260,9 @@ class GameEngine(
     fun tick(rawDt: Float) {
         val clamped = rawDt.coerceIn(0f, 0.04f)
         if (clamped <= 0f) return
-        // Mild frame-delta smoothing irons out occasional 16ms/33ms frame hiccups
-        smoothedDt += (clamped - smoothedDt) * 0.35f
-        val dt = smoothedDt.coerceIn(0.004f, 0.036f)
+        // Use the real frame delta: smoothing it adds control lag and makes flight feel floaty.
+        // A 30fps ceiling prevents large physics jumps after a dropped frame.
+        val dt = clamped.coerceAtMost(1f / 30f)
 
         if (phase == GamePhase.PAUSED) {
             soundEngine.updateFlightState(flying = false, paused = true, climb = 0f, world = currentWorld)

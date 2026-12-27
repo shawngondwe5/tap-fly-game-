@@ -18,7 +18,7 @@
     <string name="label_new_record">NEW RECORD!</string>
     <string name="label_paused">FLIGHT PAUSED</string>
     <string name="label_game_over">JOURNEY ENDED</string>
-    <string name="label_hold_hint">HOLD TO CLIMB • RELEASE TO GLIDE</string>
+    <string name="label_hold_hint">HOLD TO CLIMB • RELEASE TO FALL • AVOID OBSTACLES</string>
     <string name="settings_title">Flight Settings</string>
     <string name="settings_sfx">Sound Effects</string>
     <string name="settings_music">Ambient Music</string>

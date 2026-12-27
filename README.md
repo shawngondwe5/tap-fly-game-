@@ -1,45 +1,36 @@
 # Windspire
 
-Windspire is a native Android 2D airplane adventure built with Kotlin, Jetpack Compose, and a custom Canvas game renderer.
+Windspire is a native Android portrait tap-to-fly airplane game built with Kotlin and Jetpack Compose Canvas.
 
-## Game
+## Gameplay
 
-Hold the screen to climb; release to glide. Fly through floating islands, ancient highlands, enchanted forests, and the Sky Kingdom. Collect stars, avoid obstacles, and beat your best distance.
+- Hold anywhere on the playfield to climb.
+- Release to descend under gravity.
+- Thread the airplane through the openings between floating cliff gates.
+- Every gate cleared adds to the run score.
+- Hitting a cliff, the ceiling, or the ground ends the flight.
+- Speed increases and openings become narrower as the run progresses.
+- Best gate count is saved locally on the device.
 
-## Project structure
+The main objective is survival and obstacle avoidance. There is no coin-collection route or collectible grind.
 
-- `game/engine` — flight simulation, scoring, collisions, world generation
-- `game/render` — Canvas rendering for the airplane, world, and obstacles
-- `game/ui` — game screen, HUD, menus, pause, and settings
-- `game/audio` — engine, ambience, and sound effects
-- `game/storage` — local preferences and records
-- `ui/theme` — colors, shapes, and typography
+## Controls
+
+- Touch and hold: climb
+- Release: descend
+- Pause button or Android Back: pause
+- Restart or return to the main menu from the pause/game-over screen
+
+## Implementation
+
+The game loop, physics, obstacle generation, collision detection, airplane drawing, world scenery, menus, and local best-score storage use native Android and Jetpack Compose APIs. No third-party game engine, analytics, advertising, or other SDK is included.
 
 ## Build
 
 Open the project in Android Studio and run the `app` configuration. The Gradle wrapper is included.
 
-## Controls
-
-- Touch and hold: climb
-- Release: descend/glide
-- Tap the pause control to pause
-- Keyboard (Chromebook): Space, Up, or W to climb; P or Escape to pause
-
-The game is locked to portrait orientation and adapts its virtual playfield to the phone's screen size.
+The game is locked to portrait orientation. Its playfield scales to the device dimensions.
 
 ## Visual direction
 
-The art direction is original painterly fantasy adventure: vivid turquoise skies, floating landforms, lush foliage, atmospheric depth, and cinematic waterfalls. The supplied Vindsval Grundbok image is a style reference only; its artwork, logo, and characters must not be copied.
-
-## Fonts and icons
-
-The interface uses Fredoka for display headings, Nunito for supporting text, and AndroidX Compose Material vector icons. Font notices are in `licenses/OFL.txt`; the Material Icons dependency notice is in `licenses/Apache-2.0.txt`.
-
-## Asset rights
-
-Read [ASSET_CREDITS.md](ASSET_CREDITS.md) before distributing the app. Existing raster artwork has incomplete provenance in the repository and is explicitly marked as unverified. Commercial release must wait until those assets are documented as original/licensed or replaced with cleared artwork.
-
-## Development
-
-Work on feature branches and keep `main` stable. Run unit tests and a debug build before merging visual or gameplay changes.
+The game uses an original fantasy-sky direction with layered mountains, drifting clouds, floating islands, cliff gates, and a hand-drawn airplane. Any external visual references are inspiration only; their artwork, logos, and characters are not copied.

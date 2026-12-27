@@ -178,22 +178,7 @@ class GameEngine(
         trail.clear()
         particles.removeAll { it.kind != ParticleKind.POLLEN }
 
-        // Generous opening star ribbon so players can practice climbing & gliding before the first obstacle
-        val leadStarGap = (visibleAhead() * 0.36f).coerceIn(115f, 220f)
-        for (i in 0 until 4) {
-            val sx = planeX + leadStarGap + i * (74f * entityScale)
-            val sy = planeY - 22f - sin((i / 3f) * PI.toFloat()) * 42f
-            stars.add(
-                StarCollectible(
-                    id = 100_000L + i,
-                    x = sx,
-                    baseY = sy,
-                    y = sy,
-                    radius = 22f * (0.76f + entityScale * 0.24f),
-                    phase = i * 0.5f
-                )
-            )
-        }
+        // The opening teaches flight through scenery; collectibles are optional, not the objective.
 
         // First scenic Floating Island starts well past the right edge (~3.4 seconds before reaching plane)
         val firstSpawnX = virtualWidth + (visibleAhead() * 0.85f).coerceIn(220f, 520f)

@@ -10,10 +10,13 @@ This file is a release gate: every shipped visual asset must have a documented s
 | `app/src/main/res/drawable/img_world_highlands.jpg` | Ancient Highlands background | Not recorded in repository | **Unverified — do not ship commercially until cleared or replaced** |
 | `app/src/main/res/drawable/img_world_forest.jpg` | Enchanted Forest background | Not recorded in repository | **Unverified — do not ship commercially until cleared or replaced** |
 | `app/src/main/res/drawable/img_world_sky_kingdom.jpg` | Sky Kingdom background | Not recorded in repository | **Unverified — do not ship commercially until cleared or replaced** |
-| `app/src/main/res/drawable/ic_launcher_foreground_art.png` | Launcher artwork | Not recorded in repository | **Unverified — do not ship commercially until cleared or replaced** |
 | `public/assets/aistudio/*.png` | AI Studio-exported project assets; usage must be checked | Not recorded per-file | **Unverified — do not ship commercially until cleared or removed** |
 
 The repository does not contain source URLs, creator declarations, generation records, or licence files for these raster assets. Their filenames and presence in the project are not proof of ownership or permission. Do not assume that an image is commercially reusable merely because it was produced or stored by an AI design tool.
+
+## Original vector artwork
+
+- `app/src/main/res/drawable/ic_launcher_foreground.xml` — original Windspire airplane launcher icon drawn as Android VectorDrawable paths; no external image asset is used.
 
 ## Approved typography
 
@@ -38,6 +41,6 @@ The UI uses AndroidX Compose Material Icons vector assets through the Material I
 
 ## Release checklist
 
-- [ ] Resolve provenance for all six existing AI Studio PNGs and five Android raster assets listed above.
+- [ ] Resolve provenance for all six existing AI Studio PNGs and four Android world-background JPEGs listed above.
 - [ ] Replace any asset whose commercial rights cannot be demonstrated with original Windspire artwork.
 - [ ] Keep the asset register current whenever artwork changes.

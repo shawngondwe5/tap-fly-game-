@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Windspire</string>
+    <string name="title_tagline">Beyond the Mist</string>
+    <string name="action_play">PLAY</string>
+    <string name="action_resume">RESUME</string>
+    <string name="action_restart">FLY AGAIN</string>
+    <string name="action_main_menu">MENU</string>
+    <string name="action_settings">SETTINGS</string>
+    <string name="action_close">CLOSE</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_toggle_sound">Toggle sound effects</string>
+    <string name="action_toggle_music">Toggle music</string>
+    <string name="label_score">SCORE</string>
+    <string name="label_best">BEST</string>
+    <string name="label_distance">DIST</string>
+    <string name="label_stars">STARS</string>
+    <string name="label_new_record">NEW RECORD!</string>
+    <string name="label_paused">FLIGHT PAUSED</string>
+    <string name="label_game_over">JOURNEY ENDED</string>
+    <string name="label_hold_hint">HOLD TO CLIMB • RELEASE TO GLIDE</string>
+    <string name="settings_title">Flight Settings</string>
+    <string name="settings_sfx">Sound Effects</string>
+    <string name="settings_music">Ambient Music</string>
+    <string name="settings_engine">Engine Hum</string>
+    <string name="settings_sensitivity">Climb Lift</string>
+    <string name="settings_sensitivity_gentle">Gentle</string>
+    <string name="settings_sensitivity_balanced">Balanced</string>
+    <string name="settings_sensitivity_agile">Agile</string>
+    <string name="settings_reset_best">Reset Best Score</string>
+    <string name="settings_reset_confirm">Best score cleared</string>
+    <string name="world_floating_paradise">Floating Paradise</string>
+    <string name="world_ancient_highlands">Ancient Highlands</string>
+    <string name="world_enchanted_forest">Enchanted Forest</string>
+    <string name="world_sky_kingdom">The Sky Kingdom</string>
+    <string name="cd_game_canvas">Windspire flight world</string>
+    <string name="cd_settings_button">Open settings</string>
+    <string name="cd_best_badge">Best score trophy</string>
+    <string name="cd_star_icon">Collected stars</string>
+</resources>

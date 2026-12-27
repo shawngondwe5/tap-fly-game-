@@ -1,0 +1,6 @@
+{
+  "name": "Windspire",
+  "description": "A hand-painted 2D fantasy airplane adventure through floating paradise islands, ancient highlands, enchanted forests, and the sky kingdom.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

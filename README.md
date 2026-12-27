@@ -23,9 +23,10 @@ Open the project in Android Studio and run the `app` configuration. The Gradle w
 
 - Touch and hold: climb
 - Release: descend/glide
-- Keyboard: Space, Up, or W to climb; P or Escape to pause
+- Tap the pause control to pause
+- Keyboard (Chromebook): Space, Up, or W to climb; P or Escape to pause
 
-The game targets landscape play. On large-screen Android devices, platform windowing policies may still influence orientation.
+The game is locked to portrait orientation and adapts its virtual playfield to the phone's screen size.
 
 ## Visual direction
 
